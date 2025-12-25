@@ -3,14 +3,16 @@ enum ChessPieceType { pawn, rook, knight, bishop, queen, king }
 class ChessPiece {
   final ChessPieceType type;
   final bool isWhite;
+  bool hasMoved;
 
-  const ChessPiece({
+   ChessPiece({
     required this.type,
     required this.isWhite,
+    this.hasMoved = false,
   });
 
   String get imagePath {
-    final color = isWhite ? 'white' : 'black';
-    return 'assets/images/${type.name}.svg';
+    final prefix = isWhite ? 'w' : '';
+    return 'assets/images/$prefix${type.name}.svg';
   }
 }
